@@ -13,11 +13,23 @@ function spawnCritter(x, y) {
   critters.push({ x, y, energy: 10 })
 }
 
-// spawn some random critters
 for (let i = 0; i < 15; i++) {
   const x = Math.floor(Math.random() * COLS)
   const y = Math.floor(Math.random() * ROWS)
   spawnCritter(x, y)
+}
+
+const dirs = [
+  [0, -1], [0, 1], [-1, 0], [1, 0],
+  [-1, -1], [1, -1], [-1, 1], [1, 1]
+]
+
+function tick() {
+  for (const c of critters) {
+    const d = dirs[Math.floor(Math.random() * dirs.length)]
+    c.x = Math.max(0, Math.min(COLS - 1, c.x + d[0]))
+    c.y = Math.max(0, Math.min(ROWS - 1, c.y + d[1]))
+  }
 }
 
 function drawGrid() {
@@ -49,4 +61,10 @@ function render() {
   drawCritters()
 }
 
+function loop() {
+  tick()
+  render()
+}
+
 render()
+setInterval(loop, 200)
