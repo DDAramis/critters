@@ -8,6 +8,7 @@ const ROWS = 40
 const CELL = canvas.width / COLS
 
 let critters = []
+let food = []
 
 function spawnCritter(x, y) {
   critters.push({ x, y, energy: 10 })
@@ -17,6 +18,14 @@ for (let i = 0; i < 15; i++) {
   const x = Math.floor(Math.random() * COLS)
   const y = Math.floor(Math.random() * ROWS)
   spawnCritter(x, y)
+}
+
+// scatter some food
+for (let i = 0; i < 30; i++) {
+  food.push({
+    x: Math.floor(Math.random() * COLS),
+    y: Math.floor(Math.random() * ROWS)
+  })
 }
 
 const dirs = [
@@ -49,6 +58,15 @@ function drawGrid() {
   }
 }
 
+function drawFood() {
+  ctx.fillStyle = '#66bb6a'
+  for (const f of food) {
+    ctx.beginPath()
+    ctx.arc(f.x * CELL + CELL / 2, f.y * CELL + CELL / 2, CELL / 4, 0, Math.PI * 2)
+    ctx.fill()
+  }
+}
+
 function drawCritters() {
   ctx.fillStyle = '#4fc3f7'
   for (const c of critters) {
@@ -58,6 +76,7 @@ function drawCritters() {
 
 function render() {
   drawGrid()
+  drawFood()
   drawCritters()
 }
 
