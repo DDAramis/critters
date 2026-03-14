@@ -38,6 +38,9 @@ function tick() {
     const d = dirs[Math.floor(Math.random() * dirs.length)]
     c.x = Math.max(0, Math.min(COLS - 1, c.x + d[0]))
     c.y = Math.max(0, Math.min(ROWS - 1, c.y + d[1]))
+
+    // TODO check if theres food here and eat it
+    // const fi = food.findIndex(f => f.x === c.x && f.y === c.y)
   }
 }
 
