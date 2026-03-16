@@ -39,6 +39,8 @@ function tick() {
     c.x = Math.max(0, Math.min(COLS - 1, c.x + d[0]))
     c.y = Math.max(0, Math.min(ROWS - 1, c.y + d[1]))
 
+    c.energy -= 1
+
     // eat food if on same cell
     const fi = food.findIndex(f => f.x === c.x && f.y === c.y)
     if (fi !== -1) {
@@ -46,6 +48,9 @@ function tick() {
       c.energy += 5
     }
   }
+
+  // kill dead critters
+  critters = critters.filter(c => c.energy > 0)
 }
 
 function drawGrid() {
