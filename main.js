@@ -49,6 +49,16 @@ function tick() {
     }
   }
 
+  // reproduce
+  const babies = []
+  for (const c of critters) {
+    if (c.energy > 15) {
+      babies.push({ x: c.x, y: c.y, energy: 8 })
+      // TODO: subtract energy from parent??
+    }
+  }
+  critters.push(...babies)
+
   // kill dead critters
   critters = critters.filter(c => c.energy > 0)
 }
