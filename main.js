@@ -53,8 +53,8 @@ function tick() {
   const babies = []
   for (const c of critters) {
     if (c.energy > 15) {
-      babies.push({ x: c.x, y: c.y, energy: 8 })
-      // TODO: subtract energy from parent??
+      c.energy = Math.floor(c.energy / 2)
+      babies.push({ x: c.x, y: c.y, energy: c.energy })
     }
   }
   critters.push(...babies)
