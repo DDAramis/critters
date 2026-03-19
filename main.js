@@ -33,7 +33,21 @@ const dirs = [
   [-1, -1], [1, -1], [-1, 1], [1, 1]
 ]
 
+let tickCount = 0
+
 function tick() {
+  tickCount++
+
+  // spawn some food every few ticks
+  if (tickCount % 5 === 0) {
+    for (let i = 0; i < 3; i++) {
+      food.push({
+        x: Math.floor(Math.random() * COLS),
+        y: Math.floor(Math.random() * ROWS)
+      })
+    }
+  }
+
   for (const c of critters) {
     const d = dirs[Math.floor(Math.random() * dirs.length)]
     c.x = Math.max(0, Math.min(COLS - 1, c.x + d[0]))
