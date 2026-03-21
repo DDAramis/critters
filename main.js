@@ -14,14 +14,14 @@ function spawnCritter(x, y) {
   critters.push({ x, y, energy: 10 })
 }
 
-for (let i = 0; i < 15; i++) {
+for (let i = 0; i < 20; i++) {
   const x = Math.floor(Math.random() * COLS)
   const y = Math.floor(Math.random() * ROWS)
   spawnCritter(x, y)
 }
 
 // scatter some food
-for (let i = 0; i < 30; i++) {
+for (let i = 0; i < 50; i++) {
   food.push({
     x: Math.floor(Math.random() * COLS),
     y: Math.floor(Math.random() * ROWS)
