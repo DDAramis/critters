@@ -18,10 +18,17 @@ for (let i = 0; i < 20; i++) {
 
 spawnFood(world, 50)
 
+const statsEl = document.getElementById('stats')
+
 function render() {
   drawGrid(ctx, COLS, ROWS, CELL)
   drawFood(ctx, world.food, CELL)
   drawCritters(ctx, world.critters, CELL)
+
+  const avg = world.critters.length
+    ? (world.critters.reduce((s, c) => s + c.energy, 0) / world.critters.length).toFixed(1)
+    : 0
+  statsEl.textContent = `critters: ${world.critters.length} | food: ${world.food.length} | avg energy: ${avg} | tick: ${world.tickCount}`
 }
 
 function loop() {
