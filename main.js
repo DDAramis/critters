@@ -31,10 +31,25 @@ function render() {
   statsEl.textContent = `critters: ${world.critters.length} | food: ${world.food.length} | avg energy: ${avg} | tick: ${world.tickCount}`
 }
 
-function loop() {
+function step() {
   worldTick(world)
   render()
 }
 
+let paused = false
+
+document.getElementById('pauseBtn').addEventListener('click', () => {
+  paused = !paused
+  document.getElementById('pauseBtn').textContent = paused ? 'play' : 'pause'
+})
+
+document.getElementById('stepBtn').addEventListener('click', () => {
+  if (paused) step()
+})
+
+function gameLoop() {
+  if (!paused) step()
+}
+
 render()
-setInterval(loop, 200)
+setInterval(gameLoop, 200)
