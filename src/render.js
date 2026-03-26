@@ -25,8 +25,12 @@ function drawFood(ctx, food, cell) {
 }
 
 function drawCritters(ctx, critters, cell) {
-  ctx.fillStyle = '#4fc3f7'
   for (const c of critters) {
+    // color by energy: red = low, green = high
+    const ratio = Math.min(c.energy / 20, 1)
+    const r = Math.floor(255 * (1 - ratio))
+    const g = Math.floor(255 * ratio)
+    ctx.fillStyle = `rgb(${r}, ${g}, 100)`
     ctx.fillRect(c.x * cell + 1, c.y * cell + 1, cell - 2, cell - 2)
   }
 }
