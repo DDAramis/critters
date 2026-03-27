@@ -51,5 +51,11 @@ function gameLoop() {
   if (!paused) step()
 }
 
+let intervalId = setInterval(gameLoop, 200)
+
+document.getElementById('speed').addEventListener('input', (e) => {
+  clearInterval(intervalId)
+  intervalId = setInterval(gameLoop, 550 - Number(e.target.value))
+})
+
 render()
-setInterval(gameLoop, 200)
