@@ -42,7 +42,9 @@ function worldTick(world) {
   for (const c of world.critters) {
     if (c.energy > 15) {
       c.energy = Math.floor(c.energy / 2)
-      babies.push(createCritter(c.x, c.y, c.energy))
+      const baby = createCritter(c.x, c.y, c.energy, c.id)
+      baby.gen = (c.gen || 0) + 1
+      babies.push(baby)
     }
   }
   world.critters.push(...babies)

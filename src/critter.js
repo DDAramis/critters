@@ -3,8 +3,18 @@ const dirs = [
   [-1, -1], [1, -1], [-1, 1], [1, 1]
 ]
 
-function createCritter(x, y, energy) {
-  return { x, y, energy: energy || 10 }
+let nextId = 1
+
+function createCritter(x, y, energy, parentId) {
+  return {
+    id: nextId++,
+    x,
+    y,
+    energy: energy || 10,
+    parentId: parentId || null,
+    // TODO: track lineage tree somehow?
+    gen: 0
+  }
 }
 
 function moveCritter(c, cols, rows) {
