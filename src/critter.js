@@ -19,6 +19,13 @@ function createCritter(x, y, energy, parentId) {
 
 function moveCritter(c, cols, rows) {
   const d = dirs[Math.floor(Math.random() * dirs.length)]
-  c.x = Math.max(0, Math.min(cols - 1, c.x + d[0]))
-  c.y = Math.max(0, Math.min(rows - 1, c.y + d[1]))
+  let nx = c.x + d[0]
+  let ny = c.y + d[1]
+  // wrap around edges
+  if (nx < 0) nx = cols - 1
+  if (nx >= cols) nx = 0
+  if (ny < 0) ny = rows - 1
+  if (ny >= rows) ny = 0
+  c.x = nx
+  c.y = ny
 }
